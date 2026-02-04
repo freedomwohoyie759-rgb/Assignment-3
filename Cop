@@ -1,0 +1,67 @@
+#include <iostream>
+
+
+//1. int sum(int x, int y) {
+    return x + y;
+}
+//2. int countVowels(std::string str) {
+    int count = 0;
+    for(char c : str) {
+        if(std::string("aeiouAEIOU").find(c) != std::string::npos) {
+            count++;
+        }
+    }
+    return count;
+}
+//3. double getAverage(std::vector<int> nums) {
+    if (nums.empty()) return 0.0;
+    double sum = 0;
+    for (int n : nums) sum += n;
+    return sum / nums.size();
+}
+//4. std::string removeVowels(std::string s) {
+    std::string result = "";
+    for (char c : s) {
+        if (std::string("aeiouAEIOU").find(c) == std::string::npos) {
+            result += c;
+        }
+    }
+    return result;
+}
+//5. std::string longestString(std::vector<std::string> list) {
+    std::string longest = "";
+    for (const std::string& s : list) {
+        if (s.length() > longest.length()) longest = s;
+    }
+    return longest;
+}
+//6. double getMedian(std::vector<int> nums) {
+    std::sort(nums.begin(), nums.end());
+    int n = nums.size();
+    if (n % 2 == 0) 
+        return (nums[n/2 - 1] + nums[n/2]) / 2.0;
+    else 
+        return nums[n/2];
+}
+//7. std::vector<int> removeEvens(std::vector<int> nums) {
+    std::vector<int> odds;
+    for (int n : nums) {
+        if (n % 2 != 0) odds.push_back(n);
+    }
+    return odds;
+}
+//8. std::vector<std::string> sortStrings(std::vector<std::string> list) {
+    std::sort(list.begin(), list.end());
+    return list;
+}
+//9. int sumList(std::vector<int> nums) {
+    int total = 0;
+    for (int n : nums) total += n;
+    return total;
+}
+//10. std::vector<std::string> reverseAllStrings(std::vector<std::string> list) {
+    for (std::string& s : list) {
+        std::reverse(s.begin(), s.end());
+    }
+    return list;
+}
